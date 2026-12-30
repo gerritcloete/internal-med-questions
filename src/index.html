@@ -138,7 +138,7 @@
             countDisplay.textContent = `Showing ${filtered.length} question${filtered.length !== 1 ? 's' : ''}`;
 
             const questionsDiv = document.getElementById('questions');
-            const isGitHubPages = location.hostname.includes('github.io');
+            const isGitHubPages = location.hostname.endsWith('.github.io');
             const basePath = isGitHubPages ? '/internal-med-questions' : '';
             
             questionsDiv.innerHTML = filtered.map(q => {
@@ -187,7 +187,7 @@
 
         // Modify the loadQuestions function
         async function loadQuestions() {
-            const isGitHubPages = location.hostname.includes('github.io');
+            const isGitHubPages = location.hostname.endsWith('.github.io');
             const basePath = isGitHubPages ? '/internal-med-questions' : '';
             const response = await fetch(`${basePath}/questionIndex.json`);
             window.questionsData = await response.json(); // Store in global variable
